@@ -1,0 +1,507 @@
+{
+  "id": "00000000-0000-0000-0000-000000000000",
+  "prevId": "",
+  "version": "5",
+  "dialect": "mysql",
+  "tables": {
+    "agenda": {
+      "name": "agenda",
+      "columns": {
+        "id_agenda": {
+          "autoincrement": true,
+          "name": "id_agenda",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama": {
+          "autoincrement": false,
+          "name": "nama",
+          "type": "varchar(100)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "deskripsi": {
+          "autoincrement": false,
+          "name": "deskripsi",
+          "type": "varchar(500)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "waktu_mulai": {
+          "autoincrement": false,
+          "name": "waktu_mulai",
+          "type": "timestamp",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "agenda_id_agenda": {
+          "name": "agenda_id_agenda",
+          "columns": [
+            "id_agenda"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "dosen": {
+      "name": "dosen",
+      "columns": {
+        "kode_dosen": {
+          "autoincrement": false,
+          "name": "kode_dosen",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama_dosen": {
+          "autoincrement": false,
+          "name": "nama_dosen",
+          "type": "varchar(75)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "dosen_kode_dosen": {
+          "name": "dosen_kode_dosen",
+          "columns": [
+            "kode_dosen"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "hari": {
+      "name": "hari",
+      "columns": {
+        "kode_hari": {
+          "autoincrement": false,
+          "name": "kode_hari",
+          "type": "tinyint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama_hari": {
+          "autoincrement": false,
+          "name": "nama_hari",
+          "type": "varchar(12)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "hari_kode_hari": {
+          "name": "hari_kode_hari",
+          "columns": [
+            "kode_hari"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "jadwal": {
+      "name": "jadwal",
+      "columns": {
+        "id_jadwal": {
+          "autoincrement": true,
+          "name": "id_jadwal",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kode_kelas": {
+          "autoincrement": false,
+          "name": "kode_kelas",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kode_ruang": {
+          "autoincrement": false,
+          "name": "kode_ruang",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kode_mk": {
+          "autoincrement": false,
+          "name": "kode_mk",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kode_dosen": {
+          "autoincrement": false,
+          "name": "kode_dosen",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kode_hari": {
+          "autoincrement": false,
+          "name": "kode_hari",
+          "type": "tinyint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jp_mulai": {
+          "autoincrement": false,
+          "name": "jp_mulai",
+          "type": "tinyint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "jp_selesai": {
+          "autoincrement": false,
+          "name": "jp_selesai",
+          "type": "tinyint",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "keterangan": {
+          "autoincrement": false,
+          "name": "keterangan",
+          "type": "varchar(250)",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "compositePrimaryKeys": {
+        "jadwal_id_jadwal": {
+          "name": "jadwal_id_jadwal",
+          "columns": [
+            "id_jadwal"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "fk_jadwal_dosen": {
+          "name": "fk_jadwal_dosen",
+          "tableFrom": "jadwal",
+          "tableTo": "dosen",
+          "columnsFrom": [
+            "kode_dosen"
+          ],
+          "columnsTo": [
+            "kode_dosen"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        },
+        "fk_jadwal_hari": {
+          "name": "fk_jadwal_hari",
+          "tableFrom": "jadwal",
+          "tableTo": "hari",
+          "columnsFrom": [
+            "kode_hari"
+          ],
+          "columnsTo": [
+            "kode_hari"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        },
+        "fk_jadwal_jam_mulai": {
+          "name": "fk_jadwal_jam_mulai",
+          "tableFrom": "jadwal",
+          "tableTo": "jam_pelajaran",
+          "columnsFrom": [
+            "jp_mulai"
+          ],
+          "columnsTo": [
+            "kode_jp"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        },
+        "fk_jadwal_jam_selesai": {
+          "name": "fk_jadwal_jam_selesai",
+          "tableFrom": "jadwal",
+          "tableTo": "jam_pelajaran",
+          "columnsFrom": [
+            "jp_selesai"
+          ],
+          "columnsTo": [
+            "kode_jp"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        },
+        "fk_jadwal_kelas": {
+          "name": "fk_jadwal_kelas",
+          "tableFrom": "jadwal",
+          "tableTo": "kelas",
+          "columnsFrom": [
+            "kode_kelas"
+          ],
+          "columnsTo": [
+            "kode_kelas"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "cascade"
+        },
+        "fk_jadwal_mk": {
+          "name": "fk_jadwal_mk",
+          "tableFrom": "jadwal",
+          "tableTo": "mata_kuliah",
+          "columnsFrom": [
+            "kode_mk"
+          ],
+          "columnsTo": [
+            "kode_mk"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "cascade"
+        },
+        "fk_jadwal_ruang": {
+          "name": "fk_jadwal_ruang",
+          "tableFrom": "jadwal",
+          "tableTo": "ruang",
+          "columnsFrom": [
+            "kode_ruang"
+          ],
+          "columnsTo": [
+            "kode_ruang"
+          ],
+          "onDelete": "set null",
+          "onUpdate": "cascade"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "jam_pelajaran": {
+      "name": "jam_pelajaran",
+      "columns": {
+        "kode_jp": {
+          "autoincrement": false,
+          "name": "kode_jp",
+          "type": "tinyint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jam_mulai": {
+          "autoincrement": false,
+          "name": "jam_mulai",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "jam_selesai": {
+          "autoincrement": false,
+          "name": "jam_selesai",
+          "type": "time",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "jam_pelajaran_kode_jp": {
+          "name": "jam_pelajaran_kode_jp",
+          "columns": [
+            "kode_jp"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {
+        "kode_jp_unique": {
+          "name": "kode_jp_unique",
+          "columns": [
+            "kode_jp"
+          ]
+        }
+      },
+      "checkConstraint": {}
+    },
+    "kelas": {
+      "name": "kelas",
+      "columns": {
+        "kode_kelas": {
+          "autoincrement": false,
+          "name": "kode_kelas",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama_kelas": {
+          "autoincrement": false,
+          "name": "nama_kelas",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kode_prodi": {
+          "autoincrement": false,
+          "name": "kode_prodi",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "kelas_kode_kelas": {
+          "name": "kelas_kode_kelas",
+          "columns": [
+            "kode_kelas"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "fk_kelas_1": {
+          "name": "fk_kelas_1",
+          "tableFrom": "kelas",
+          "tableTo": "prodi",
+          "columnsFrom": [
+            "kode_prodi"
+          ],
+          "columnsTo": [
+            "kode_prodi"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        },
+        "kelas_kode_prodi_prodi_kode_prodi_fk": {
+          "name": "kelas_kode_prodi_prodi_kode_prodi_fk",
+          "tableFrom": "kelas",
+          "tableTo": "prodi",
+          "columnsFrom": [
+            "kode_prodi"
+          ],
+          "columnsTo": [
+            "kode_prodi"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "cascade"
+        }
+      },
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "mata_kuliah": {
+      "name": "mata_kuliah",
+      "columns": {
+        "kode_mk": {
+          "autoincrement": false,
+          "name": "kode_mk",
+          "type": "varchar(20)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama_mk": {
+          "autoincrement": false,
+          "name": "nama_mk",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "mata_kuliah_kode_mk": {
+          "name": "mata_kuliah_kode_mk",
+          "columns": [
+            "kode_mk"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "prodi": {
+      "name": "prodi",
+      "columns": {
+        "kode_prodi": {
+          "autoincrement": false,
+          "name": "kode_prodi",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama_prodi": {
+          "autoincrement": false,
+          "name": "nama_prodi",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "prodi_kode_prodi": {
+          "name": "prodi_kode_prodi",
+          "columns": [
+            "kode_prodi"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    },
+    "ruang": {
+      "name": "ruang",
+      "columns": {
+        "kode_ruang": {
+          "autoincrement": false,
+          "name": "kode_ruang",
+          "type": "varchar(8)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "nama_ruang": {
+          "autoincrement": false,
+          "name": "nama_ruang",
+          "type": "varchar(50)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kapasitas": {
+          "autoincrement": false,
+          "name": "kapasitas",
+          "type": "smallint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "compositePrimaryKeys": {
+        "ruang_kode_ruang": {
+          "name": "ruang_kode_ruang",
+          "columns": [
+            "kode_ruang"
+          ]
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraint": {}
+    }
+  },
+  "views": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "tables": {},
+    "indexes": {}
+  }
+}
